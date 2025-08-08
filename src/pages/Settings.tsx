@@ -1,0 +1,309 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Settings as SettingsIcon, Bell, Shield, Database, Users, Save } from "lucide-react";
+
+export default function Settings() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-3xl font-bold text-foreground">Settings</h2>
+        <p className="text-muted-foreground">
+          Configure your post-quantum cryptography dashboard preferences and settings
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* General Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <SettingsIcon className="h-5 w-5" />
+              General Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="org-name">Organization Name</Label>
+              <Input id="org-name" placeholder="Your Organization" />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="dashboard-refresh">Dashboard Refresh Interval</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select interval" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="30">30 seconds</SelectItem>
+                  <SelectItem value="60">1 minute</SelectItem>
+                  <SelectItem value="300">5 minutes</SelectItem>
+                  <SelectItem value="600">10 minutes</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="timezone">Timezone</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select timezone" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="utc">UTC</SelectItem>
+                  <SelectItem value="est">Eastern Time</SelectItem>
+                  <SelectItem value="pst">Pacific Time</SelectItem>
+                  <SelectItem value="cet">Central European Time</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="dark-mode">Dark Mode</Label>
+                <p className="text-sm text-muted-foreground">Enable dark theme</p>
+              </div>
+              <Switch id="dark-mode" />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Notification Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Bell className="h-5 w-5" />
+              Notifications
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="email-alerts">Email Alerts</Label>
+                <p className="text-sm text-muted-foreground">Receive email notifications</p>
+              </div>
+              <Switch id="email-alerts" defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="critical-vulns">Critical Vulnerabilities</Label>
+                <p className="text-sm text-muted-foreground">Immediate alerts for critical issues</p>
+              </div>
+              <Switch id="critical-vulns" defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="weekly-reports">Weekly Reports</Label>
+                <p className="text-sm text-muted-foreground">Automated weekly summary reports</p>
+              </div>
+              <Switch id="weekly-reports" defaultChecked />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="compliance-updates">Compliance Updates</Label>
+                <p className="text-sm text-muted-foreground">NIST PQC standard updates</p>
+              </div>
+              <Switch id="compliance-updates" />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="notification-email">Notification Email</Label>
+              <Input id="notification-email" type="email" placeholder="admin@company.com" />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Security Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="h-5 w-5" />
+              Security Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="scan-frequency">Automatic Scan Frequency</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select frequency" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="daily">Daily</SelectItem>
+                  <SelectItem value="weekly">Weekly</SelectItem>
+                  <SelectItem value="monthly">Monthly</SelectItem>
+                  <SelectItem value="manual">Manual Only</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="auto-remediation">Auto-Remediation</Label>
+                <p className="text-sm text-muted-foreground">Automatically fix low-risk issues</p>
+              </div>
+              <Switch id="auto-remediation" />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="threat-intel">Threat Intelligence</Label>
+                <p className="text-sm text-muted-foreground">External threat data integration</p>
+              </div>
+              <Switch id="threat-intel" defaultChecked />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="risk-threshold">Risk Score Threshold</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select threshold" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="low">Low (1-3)</SelectItem>
+                  <SelectItem value="medium">Medium (4-6)</SelectItem>
+                  <SelectItem value="high">High (7-8)</SelectItem>
+                  <SelectItem value="critical">Critical (9-10)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Data & Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Database className="h-5 w-5" />
+              Data & Integration
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="data-retention">Data Retention Period</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select period" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="30">30 days</SelectItem>
+                  <SelectItem value="90">90 days</SelectItem>
+                  <SelectItem value="180">6 months</SelectItem>
+                  <SelectItem value="365">1 year</SelectItem>
+                  <SelectItem value="unlimited">Unlimited</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="export-enabled">Data Export</Label>
+                <p className="text-sm text-muted-foreground">Allow data export to external systems</p>
+              </div>
+              <Switch id="export-enabled" defaultChecked />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="api-endpoint">API Endpoint</Label>
+              <Input id="api-endpoint" placeholder="https://api.yourcompany.com/pqc" />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="backup-location">Backup Location</Label>
+              <Input id="backup-location" placeholder="s3://your-bucket/backups" />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <Label htmlFor="auto-backup">Automatic Backups</Label>
+                <p className="text-sm text-muted-foreground">Daily automated backups</p>
+              </div>
+              <Switch id="auto-backup" defaultChecked />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* User Management */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Users className="h-5 w-5" />
+            User Management
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">User</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Role</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Last Active</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4">
+                    <div>
+                      <p className="font-medium text-foreground">admin@company.com</p>
+                      <p className="text-sm text-muted-foreground">Administrator</p>
+                    </div>
+                  </td>
+                  <td className="py-3 px-4 text-muted-foreground">Admin</td>
+                  <td className="py-3 px-4 text-muted-foreground">2 minutes ago</td>
+                  <td className="py-3 px-4">
+                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-success">
+                      Active
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <Button variant="outline" size="sm">Edit</Button>
+                  </td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4">
+                    <div>
+                      <p className="font-medium text-foreground">security@company.com</p>
+                      <p className="text-sm text-muted-foreground">Security Analyst</p>
+                    </div>
+                  </td>
+                  <td className="py-3 px-4 text-muted-foreground">Analyst</td>
+                  <td className="py-3 px-4 text-muted-foreground">1 hour ago</td>
+                  <td className="py-3 px-4">
+                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-success">
+                      Active
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <Button variant="outline" size="sm">Edit</Button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="flex justify-between items-center mt-4">
+            <p className="text-sm text-muted-foreground">2 users total</p>
+            <Button variant="outline">Add User</Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Save Button */}
+      <div className="flex justify-end">
+        <Button className="gap-2">
+          <Save className="h-4 w-4" />
+          Save Settings
+        </Button>
+      </div>
+    </div>
+  );
+}
